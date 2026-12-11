@@ -33,6 +33,16 @@ units:
     name: Route Configuration
     type: component
     description: Route and target URL configuration for mapping SPA paths to backend services.
+  - id: agent-skills
+    name: Agent Skills Library
+    type: component
+    description: >
+      Topic-specific Claude Code skills (.claude/skills/*/SKILL.md) covering the
+      generic-proxy specification DSL, the SPA session-secret scheme, JWT/JWKS
+      issuance, the Hazelcast clustered keystore, CORS conventions, build/release
+      and Docker ops, and this manifest's own known drift. Not executable code;
+      reference material for agents working in this repo.
+    path: .claude/skills
 
 # Serving Endpoint Binding (KCP SPEC v0.26 §3.12): authoritative manifest URL
 # and authorized MCP representative. Ignored by pre-0.26 verifiers.
