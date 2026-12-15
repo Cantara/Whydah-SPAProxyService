@@ -38,7 +38,7 @@ public class SPASessionHelper {
 
 
     String renewTicketWithUserTicket(String userticket) {
-        log.debug("User ticket from request param is {}", userticket);
+        log.debug("User ticket from request param present: {}", userticket != null);
 
         if (userticket == null) {
             return null;
@@ -53,7 +53,7 @@ public class SPASessionHelper {
         return renewTicket(userTokenId);
     }
     String renewTicket(String userTokenId) {
-        log.debug("Renewing userticket using userTokenId={}", userTokenId);
+        log.debug("Renewing userticket using userTokenId");
 
         if (userTokenId == null) {
             return null;
@@ -85,9 +85,9 @@ public class SPASessionHelper {
         boolean result = cmt.execute();
 
         if (result) {
-            log.debug("create a ticket {} for usertoken {}", ticket, userTokenId);
+            log.debug("created a ticket for usertoken");
         } else {
-            log.warn("failed to create a ticket {} for usertoken {}", ticket, userTokenId);
+            log.warn("failed to create a ticket for usertoken");
         }
         return result;
     }
@@ -108,7 +108,7 @@ public class SPASessionHelper {
     	
     	//make a new secret for this app token 
         SPASessionSecret spaSessionSecret = new SPASessionSecret();
-        log.debug("establish new SPA secret and store it in secret-applicationsession map." + spaSessionSecret);
+        log.debug("establish new SPA secret and store it in secret-applicationsession map.");
         spaApplicationRepository.add(spaSessionSecret.getSecret(), appToken);
         return spaSessionSecret;
     }

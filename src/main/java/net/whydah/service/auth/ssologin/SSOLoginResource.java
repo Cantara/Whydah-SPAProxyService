@@ -143,7 +143,7 @@ public class SSOLoginResource {
         ApplicationToken applicationToken = spaApplicationRepository.getApplicationTokenBySecret(spaSessionSecret);
 
         if (applicationToken == null || applicationToken.getApplicationName() == null) {
-            log.debug("redirectInitializedUserLoginWithApplicationSession called with unknown secret. spaSessionSecret: {}", spaSessionSecret);
+            log.debug("redirectInitializedUserLoginWithApplicationSession called with unknown spaSessionSecret.");
             return Response.status(Response.Status.UNAUTHORIZED).build();
         }
         Application application = credentialStore.findApplication(applicationToken.getApplicationName());
@@ -246,7 +246,8 @@ public class SSOLoginResource {
         Map<String, String[]> originalQueryParamsMap = removeKeysFromMap(ALLOWED_QUERY_PARAMS, httpServletRequest.getParameterMap());
         String location = addQueryParamsToUri(originalQueryParamsMap, uri).build().toString();
 
-        log.info("Redirecting user to: " + location);
+        // The query string carries the SPA session secret ("code"), so only the target without it is logged.
+        log.info("Redirecting user to: {}", location.split("\\?", 2)[0]);
         return Response.status(Response.Status.FOUND)
                 .header("Location", location)
                 .header("Access-Control-Allow-Origin", application.getApplicationUrl())
@@ -268,7 +269,7 @@ public class SSOLoginResource {
         ApplicationToken applicationToken = spaApplicationRepository.getApplicationTokenBySecret(spaSessionSecret);
 
         if (applicationToken == null || applicationToken.getApplicationName() == null) {
-            log.debug("redirectInitializedUserLoginWithApplicationSession called with unknown secret. spaSessionSecret: {}", spaSessionSecret);
+            log.debug("redirectInitializedUserLoginWithApplicationSession called with unknown spaSessionSecret.");
             return Response.status(Response.Status.UNAUTHORIZED).build();
         }
         Application application = credentialStore.findApplication(applicationToken.getApplicationName());

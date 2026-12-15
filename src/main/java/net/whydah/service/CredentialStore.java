@@ -127,7 +127,7 @@ public class CredentialStore {
         if (getWas().getActiveApplicationToken() == null) {
             return null;
         }
-        log.debug("getUserToken - Application logon OK. applicationTokenId={}. Log on with user credentials {}.", was.getActiveApplicationTokenId(), user.toString());
+        log.debug("getUserToken - Application logon OK. Log on with user credentials.");
         String userTokenXML = new CommandLogonUserByUserCredential(URI.create(was.getSTS()), was.getActiveApplicationTokenId(), was.getActiveApplicationTokenXML(), user, userticket).execute();
         getWas().updateDefcon(userTokenXML);
         return userTokenXML;

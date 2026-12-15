@@ -160,7 +160,7 @@ public class ProxySpecification implements Serializable, Cloneable {
             String password = upfields[1];
 
             String authString = name + ":" + password;
-            log.info("auth string: " + authString);
+            log.debug("Built Basic auth header for user {}", name);
             byte[] authEncBytes = Base64.encodeBase64(authString.getBytes());
 //            String authStringEnc = new String(authEncBytes);
             String authStringEnc = "Basic " + new String(authEncBytes);
@@ -173,7 +173,7 @@ public class ProxySpecification implements Serializable, Cloneable {
             String password = upfields[1];
 
             String authString = name + ":" + password;
-            log.info("auth string: " + authString);
+            log.debug("Built Basic auth header for user {}", name);
             byte[] authEncBytes = Base64.encodeBase64(authString.getBytes());
             String authStringEnc = "Basic " + new String(authEncBytes);
             return authStringEnc;
@@ -217,11 +217,11 @@ public class ProxySpecification implements Serializable, Cloneable {
             addMapToCommand_replacement_map(resolvedResultVariables);
         }
         Map<String, String> command_replacement_map = getCommand_replacement_map();
-        log.trace("resolveVariables - Active variables: {}", command_replacement_map);
+        log.trace("resolveVariables - Active variable names: {}", command_replacement_map == null ? null : command_replacement_map.keySet());
         setCommand_url(getTemplateUtil().updateTemplateWithValuesFromMap(getCommand_url()));
         log.trace("resolveVariables -Updated commandURL: {}", getCommand_url());
         setCommand_http_authstring(getTemplateUtil().updateTemplateWithValuesFromMap(getCommand_http_authstring()));
-        log.trace("resolveVariables - Updated command_http_authstring: {}", getCommand_http_authstring());
+        log.trace("resolveVariables - Updated command_http_authstring (value not logged, set={})", getCommand_http_authstring() != null);
         setCommand_template(getTemplateUtil().updateTemplateWithValuesFromMap(getCommand_template()));
         log.trace("resolveVariables - Updated command_template: {}", getCommand_template());
 
