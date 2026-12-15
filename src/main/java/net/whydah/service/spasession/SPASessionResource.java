@@ -49,7 +49,7 @@ public class SPASessionResource {
     public Response initSPASessionAndRedirectToSPA(@Context HttpServletRequest httpServletRequest,
                                                    @Context HttpHeaders headers,
                                                    @PathParam("appName") String appName) {
-        log.info("Invoked initSPASessionAndRedirectToSPA with appname: {} and headers: {}", appName, headers.getRequestHeaders());
+        log.info("Invoked initSPASessionAndRedirectToSPA with appname: {}", appName);
 
         Application application = credentialStore.findApplication(appName);
         if (application == null) {
@@ -73,7 +73,7 @@ public class SPASessionResource {
     public Response initSPASession(@Context HttpServletRequest httpServletRequest,
                                    @Context HttpHeaders headers,
                                    @PathParam("appName") String appName) {
-        log.info("Invoked initSPASession with appname: {} and headers: {}", appName, headers.getRequestHeaders());
+        log.info("Invoked initSPASession with appname: {}", appName);
 
         Application application = credentialStore.findApplication(appName);
         if (application == null) {

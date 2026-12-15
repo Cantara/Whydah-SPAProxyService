@@ -69,7 +69,7 @@ class SSOLoginUtil {
                     .build();
 
             URI locationWithOriginalQueryParams = ResponseUtil.addQueryParameters(location, queryParameters);
-            log.debug("Redirecting user to: {}", locationWithOriginalQueryParams);
+            log.debug("Redirecting user to: {}", location);
             return Response.status(Response.Status.FOUND)
                     .header("Location", locationWithOriginalQueryParams.toString())
                     .build();

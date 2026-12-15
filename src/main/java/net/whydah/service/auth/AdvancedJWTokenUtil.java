@@ -99,9 +99,8 @@ public final class AdvancedJWTokenUtil {
             log.error("failed to generate JWT");
         }
 
-        log.info("Claim:\n" + claims);
-        log.info("JWS:\n" + jws);
-        log.info("JWT:\n" + jwt);
+        // Never log the claims, the JWS or the serialized JWT: the JWT is a bearer credential.
+        log.debug("Built JWT (kid={}, generated={})", rsaJsonWebKey.getKeyId(), jwt != null);
         return jwt;
     }
 
@@ -127,7 +126,7 @@ public final class AdvancedJWTokenUtil {
         try {
             //  Validate the JWT and process it to the Claims
             JwtClaims jwtClaims = jwtConsumer.processToClaims(jwt);
-            log.info("JWT validation succeeded! " + jwtClaims);
+            log.debug("JWT validation succeeded");
             return jwtClaims;
         } catch (InvalidJwtException e) {
             // Programmatic access to (some) specific reasons for JWT invalidity is also possible
@@ -143,7 +142,7 @@ public final class AdvancedJWTokenUtil {
             } else {
                 // InvalidJwtException will be thrown, if the JWT failed processing or validation in anyway.
                 // Hopefully with meaningful explanations(s) about what went wrong.
-                log.warn("Invalid JWT! " + e);
+                log.warn("Invalid JWT: {}", e.getErrorDetails());
             }
 
             return null;

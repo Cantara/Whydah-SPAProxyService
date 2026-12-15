@@ -56,7 +56,7 @@ public class UserAuthenticationResource {
                                      @PathParam("secret") String secret,
                                      @FormParam("username") String username,
                                      @FormParam("password") String password) throws Exception {
-        log.info("Invoked authenticateUser with secret: {} and headers: {}", secret, headers.getRequestHeaders());
+        log.info("Invoked authenticateUser");
 
         if (username == null || password == null) {
             log.warn("Unable to find the user credential, returning 403");
@@ -105,7 +105,7 @@ public class UserAuthenticationResource {
     }
 
     private Response getJWTFromTicket(HttpHeaders headers, String secret, String ticket) throws Exception {
-        log.info("Invoked getTokenFromTicket with secret: {} ticket: {} and headers: {}", secret, ticket, headers.getRequestHeaders());
+        log.info("Invoked getTokenFromTicket");
 
         ApplicationToken applicationToken = spaApplicationRepository.getApplicationTokenBySecret(secret);
         if (applicationToken == null) {
@@ -113,7 +113,7 @@ public class UserAuthenticationResource {
             return Response.status(Response.Status.FORBIDDEN).build();
         }
 
-        log.debug("Get usertoken from ticket {}", ticket);
+        log.debug("Get usertoken from ticket");
         UserToken userToken = getUserTokenFromTicket(applicationToken, ticket);
         if (userToken == null || !userToken.isValid()) {
             log.warn("Unable to resolve valid UserToken from ticket, returning 403");

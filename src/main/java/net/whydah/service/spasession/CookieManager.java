@@ -192,8 +192,7 @@ final class CookieManager {
         }
 
         for (Cookie cookie : cookies) {
-            log.debug("getUserTokenCookie: cookie with name={}, value={}",
-                    cookie.getName(), cookie.getValue(), cookie.getDomain(), cookie.getPath());
+            log.debug("getUserTokenCookie: cookie with name={}", cookie.getName());
             if (userTokenReferenceName.equalsIgnoreCase(cookie.getName())) {
                 return cookie;
             }
